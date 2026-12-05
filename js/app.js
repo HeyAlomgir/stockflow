@@ -45,3 +45,16 @@ async function init() {
 }
 
 init();
+
+
+// Mobile and tablet menu toggle
+function setMenu(open) {
+  $('#nav').classList.toggle('hidden', !open);
+  $('#nav').classList.toggle('flex', open);
+  $('#menu').setAttribute('aria-expanded', open);
+  $('#menu').innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="w-5 h-5"></i>`;
+  drawIcons();
+}
+
+$('#menu').onclick = () => setMenu($('#nav').classList.contains('hidden'));
+window.addEventListener('hashchange', () => setMenu(false));

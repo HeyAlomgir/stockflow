@@ -1,4 +1,4 @@
-<!-- # StockFlow - Smart Inventory & Order Management System
+# StockFlow - Smart Inventory & Order Management System
 
 Built with HTML5, CSS3, vanilla JavaScript (ES6+), LocalStorage, Tailwind CSS, daisyUI, Lucide icons and Toastify.
 
@@ -21,4 +21,4 @@ Dashboard, product management, inventory with history, orders, activity log, dar
 
 ## Links
 - Live: (add your link)
-- Screenshots: (add images) -->
+- Screenshots: (add images)

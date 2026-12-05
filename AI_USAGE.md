@@ -1,4 +1,4 @@
-<!-- # AI Usage
+# AI Usage
 Assistant used: Claude. Fill in every TODO with what you actually did.
 
 ## Prompts used
@@ -18,4 +18,4 @@ TODO
 TODO (describe the tests you ran yourself)
 
 ## An incorrect AI suggestion and how I handled it
-TODO (record a real one you find) -->
+TODO (record a real one you find)

@@ -27,9 +27,20 @@ function logActivity(description) {
 const isFirstVisit = !localStorage.getItem(KEY);
 
 async function seedProducts() {
-  if (!isFirstVisit) return;
-  const response = await fetch('data/products.json');
+  const response = await fetch('data/products.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('Could not load products.json');
-  db.products = await response.json();
+  const list = await response.json();
+
+  if (isFirstVisit) {
+    db.products = list;
+  } else {
+    // Replace only missing or placeholder images. Orders and stock stay unchanged.
+    db.products.forEach((product) => {
+      const fresh = list.find((item) => item.id === product.id && item.sku === product.sku);
+      if (fresh && (!product.image || product.image.includes('placehold.co'))) {
+        product.image = fresh.image;
+      }
+    });
+  }
   saveData();
 }

@@ -7,10 +7,18 @@ const currentPage = () => (Object.hasOwn(pages, location.hash.slice(1)) ? locati
 function render() {
   const page = currentPage();
   $('#view').innerHTML = pages[page]();
-  document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('btn-primary', a.hash === '#' + page));
+
+  // Highlight the tab we are currently on.
+  document.querySelectorAll('#nav a').forEach((link) => {
+    const active = link.hash === '#' + page;
+    link.classList.toggle('btn-primary', active);
+    link.classList.toggle('btn-ghost', !active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+
   drawIcons();
 }
-
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-action]');
   if (button) actions[button.dataset.action](button.dataset.id);
